@@ -47,7 +47,7 @@ phase1/
   demo/                 profiler builder
   results/              CSVs + figures from the full run
   profiler.html
-phase2m/
+phase2/
   ASBD_endsem.ipynb             clean notebook
   ASBD_endsem_executed.ipynb    full-data run with outputs
   results_endsem/               CSVs + figures e01–e15
