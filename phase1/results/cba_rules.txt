@@ -1,0 +1,64 @@
+== EXT: 22537 CARs -> 790 rules after M1 pruning
+{EST10_High, AGR7_Low, AGR10_Low} -> Low  (conf=0.820, sup=0.020)
+{EST3_High, AGR2_Low, AGR10_Low} -> Low  (conf=0.820, sup=0.024)
+{AGR2_Low, AGR7_Low, AGR10_Low} -> Low  (conf=0.816, sup=0.024)
+{EST1_High, AGR7_Low, AGR10_Low} -> Low  (conf=0.807, sup=0.021)
+{EST4_High, AGR2_Low, AGR10_Low} -> Low  (conf=0.802, sup=0.020)
+{AGR2_Low, AGR10_Low, CSN7_High} -> Low  (conf=0.802, sup=0.022)
+{AGR2_Low, AGR10_Low, OPN9_High} -> Low  (conf=0.801, sup=0.027)
+{EST4_High, AGR7_Low, AGR10_Low} -> Low  (conf=0.800, sup=0.022)
+{EST3_High, AGR7_Low, AGR10_Low} -> Low  (conf=0.800, sup=0.027)
+{EST10_High, AGR2_Low, AGR3_High} -> Low  (conf=0.798, sup=0.021)
+default -> Moderate
+
+== EST: 20036 CARs -> 231 rules after M1 pruning
+{EXT3_High, AGR6_Low, CSN4_High} -> Low  (conf=0.697, sup=0.026)
+{EXT3_Low, AGR6_High, CSN4_Low} -> High  (conf=0.695, sup=0.047)
+{EXT3_Low, AGR9_High, CSN4_Low} -> High  (conf=0.689, sup=0.045)
+{EXT3_Low, CSN4_Low, CSN7_High} -> High  (conf=0.686, sup=0.038)
+{EXT3_Low, AGR3_Low, CSN4_Low} -> High  (conf=0.684, sup=0.024)
+{EXT3_Low, AGR4_High, CSN4_Low} -> High  (conf=0.678, sup=0.047)
+{EXT3_High, AGR6_Low, CSN8_High} -> Low  (conf=0.675, sup=0.024)
+{EXT3_Low, AGR5_High, CSN4_Low} -> High  (conf=0.674, sup=0.039)
+{EXT3_Low, CSN4_Low, CSN8_Low} -> High  (conf=0.672, sup=0.029)
+{EXT3_Low, AGR1_High, CSN4_Low} -> High  (conf=0.671, sup=0.042)
+default -> Moderate
+
+== AGR: 22677 CARs -> 439 rules after M1 pruning
+{EXT3_Low, EXT5_Low, EST1_Low} -> Low  (conf=0.684, sup=0.026)
+{EXT5_Low, EXT7_Low, EST3_Low} -> Low  (conf=0.672, sup=0.020)
+{EXT3_Low, EST1_Low, OPN8_High} -> Low  (conf=0.655, sup=0.022)
+{EXT5_Low, EST3_Low} -> Low  (conf=0.653, sup=0.024)
+{EXT2_Low, EXT3_Low, EST1_Low} -> Low  (conf=0.653, sup=0.024)
+{EXT3_Low, EXT7_Low, EST1_Low} -> Low  (conf=0.652, sup=0.032)
+{EXT1_Low, EXT3_Low, EST1_Low} -> Low  (conf=0.649, sup=0.029)
+{EXT3_Low, EST1_Low, EST7_Low} -> Low  (conf=0.649, sup=0.022)
+{EXT3_Low, EST1_Low, EST6_Low} -> Low  (conf=0.639, sup=0.027)
+{EXT3_Low, EST1_Low, EST5_Low} -> Low  (conf=0.639, sup=0.024)
+default -> Moderate
+
+== CSN: 15151 CARs -> 504 rules after M1 pruning
+{EST7_High, OPN7_Low} -> Low  (conf=0.617, sup=0.020)
+{EST10_High, OPN5_Low} -> Low  (conf=0.593, sup=0.022)
+{EST8_High, EST10_High, AGR3_Low} -> Low  (conf=0.591, sup=0.036)
+{EST7_High, OPN5_Low} -> Low  (conf=0.590, sup=0.022)
+{EST7_High, EST10_High, AGR3_Low} -> Low  (conf=0.586, sup=0.040)
+{EST9_High, OPN7_Low} -> Low  (conf=0.581, sup=0.021)
+{EXT3_Low, EST8_High, AGR3_Low} -> Low  (conf=0.581, sup=0.022)
+{EST6_High, EST10_High, AGR3_Low} -> Low  (conf=0.580, sup=0.034)
+{EXT2_High, EST10_High, AGR3_Low} -> Low  (conf=0.580, sup=0.021)
+{EST8_High, EST10_High, AGR10_Low} -> Low  (conf=0.579, sup=0.024)
+default -> Moderate
+
+== OPN: 5491 CARs -> 202 rules after M1 pruning
+{EXT6_Low, EXT9_Low, CSN1_Low} -> Low  (conf=0.575, sup=0.022)
+{EXT6_Low, EST1_High, CSN1_Low} -> Low  (conf=0.574, sup=0.022)
+{EXT5_Low, EXT6_Low, CSN1_Low} -> Low  (conf=0.569, sup=0.023)
+{EXT6_Low, EXT7_Low, CSN1_Low} -> Low  (conf=0.567, sup=0.027)
+{EXT6_Low, EST5_High, CSN2_High} -> Low  (conf=0.566, sup=0.020)
+{EXT6_Low, EXT9_Low, EST6_High} -> Low  (conf=0.566, sup=0.033)
+{EXT6_Low, EST1_High, CSN2_High} -> Low  (conf=0.563, sup=0.027)
+{EXT5_Low, EXT6_Low, EST6_High} -> Low  (conf=0.563, sup=0.032)
+{EXT1_Low, EXT6_Low, CSN1_Low} -> Low  (conf=0.562, sup=0.025)
+{EXT6_Low, EST3_High, CSN1_Low} -> Low  (conf=0.561, sup=0.027)
+default -> Moderate

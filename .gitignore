@@ -1,0 +1,20 @@
+# data (download separately, see README)
+*.csv.zip
+data-final.csv
+IPIP-FFM-data-8Nov2018*/
+data/
+*.npy
+
+# python / jupyter
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# misc
+.DS_Store

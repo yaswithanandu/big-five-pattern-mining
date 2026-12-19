@@ -1,0 +1,252 @@
+<title>Big Five Cross-Trait Profiler</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: questionnaire form on the left, sticky results ledger on the right; stacks on phones (results first). */
+:root {
+  --bg: #f4f6f8; --panel: #ffffff; --ink: #1b2130; --ink-2: #4c5465; --muted: #7d8494;
+  --line: #dde1e8; --accent: #2f55c9; --accent-soft: #e6ecfb;
+  --low: #b5591f; --low-soft: #fbeee5; --mid: #5d6577; --mid-soft: #eceef2; --high: #1f7a55; --high-soft: #e3f3ea;
+  --t-EXT: #2a78d6; --t-EST: #eb6834; --t-AGR: #1baf7a; --t-CSN: #eda100; --t-OPN: #e87ba4;
+  --f-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151c; --panel: #1a1e27; --ink: #e8eaf0; --ink-2: #b4bac7; --muted: #868d9c;
+  --line: #2c323f; --accent: #7f9cf0; --accent-soft: #232c45;
+  --low: #f0a26f; --low-soft: #3a271b; --mid: #b4bac7; --mid-soft: #262b36; --high: #6fcf9f; --high-soft: #1b3328;
+  --t-EXT: #3987e5; --t-EST: #d95926; --t-AGR: #199e70; --t-CSN: #c98500; --t-OPN: #d55181;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12151c; --panel: #1a1e27; --ink: #e8eaf0; --ink-2: #b4bac7; --muted: #868d9c;
+  --line: #2c323f; --accent: #7f9cf0; --accent-soft: #232c45;
+  --low: #f0a26f; --low-soft: #3a271b; --mid: #b4bac7; --mid-soft: #262b36; --high: #6fcf9f; --high-soft: #1b3328;
+  --t-EXT: #3987e5; --t-EST: #d95926; --t-AGR: #199e70; --t-CSN: #c98500; --t-OPN: #d55181;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 56px; }
+header.top { display: grid; gap: 10px; margin-bottom: 22px; max-width: 74ch; }
+.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 650 clamp(26px, 4vw, 36px)/1.15 var(--f-display); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+.lede { color: var(--ink-2); margin: 0; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+button { font: 500 13.5px var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.status { font: 400 12.5px var(--f-mono); color: var(--muted); margin-left: auto; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .results { order: -1; position: static !important; max-height: none !important; overflow: visible !important; } }
+
+/* questionnaire */
+.form { display: grid; gap: 18px; min-width: 0; }
+fieldset { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; margin: 0; padding: 0; min-width: 0; }
+legend { display: contents; }
+.fs-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.fs-head h2 { font: 600 17px var(--f-display); margin: 0; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; align-self: center; }
+.fs-head .count { font: 400 12px var(--f-mono); color: var(--muted); margin-left: auto; }
+.scale-key { display: grid; grid-template-columns: repeat(5, 34px); gap: 4px; font: 400 10.5px var(--f-mono); color: var(--muted); text-align: center; }
+.q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 9px 16px; border-top: 1px solid var(--line); }
+.q:first-of-type { border-top: 0; }
+.q .txt { min-width: 0; }
+.q .code { font: 400 11px var(--f-mono); color: var(--muted); margin-right: 6px; }
+.q .rev { font: 500 10px var(--f-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-left: 4px; }
+.likert { display: grid; grid-template-columns: repeat(5, 34px); gap: 4px; }
+.likert label { position: relative; }
+.likert input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.likert span { display: grid; place-items: center; height: 30px; border: 1px solid var(--line); border-radius: 5px;
+  font: 500 13px var(--f-mono); color: var(--ink-2); background: var(--bg); }
+.likert input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.likert label:hover span { border-color: var(--accent); }
+@media (max-width: 520px) { .q { grid-template-columns: minmax(0, 1fr); } .fs-head .scale-key { display: none; } }
+
+/* results */
+.results { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 14px; min-width: 0; }
+.ledger { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.ledger > h2 { font: 600 17px var(--f-display); margin: 0; padding: 14px 16px 4px; }
+.ledger > p.sub { margin: 0; padding: 0 16px 12px; color: var(--ink-2); font-size: 13px; border-bottom: 1px solid var(--line); }
+.trait { padding: 12px 16px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.trait:first-of-type { border-top: 0; }
+.trow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tname { font-weight: 600; }
+.chip { font: 500 12px var(--f-mono); padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.chip.L { color: var(--low); background: var(--low-soft); } .chip.M { color: var(--mid); background: var(--mid-soft); }
+.chip.H { color: var(--high); background: var(--high-soft); } .chip.none { color: var(--muted); border-color: var(--line); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.k { font: 500 10.5px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.v { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.verdict { font: 500 11.5px var(--f-mono); }
+.verdict.ok { color: var(--high); } .verdict.no { color: var(--low); }
+.bar { position: relative; height: 6px; border-radius: 3px; background: var(--mid-soft); margin-top: 2px; }
+.bar i { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--muted); }
+.bar b { position: absolute; top: -4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--panel); transform: translateX(-50%); }
+.why { font-size: 12.5px; color: var(--ink-2); background: var(--bg); border-radius: 6px; padding: 8px 10px; }
+.why q { quotes: "\201C" "\201D"; }
+.why .meta { font: 400 11px var(--f-mono); color: var(--muted); display: block; margin-top: 4px; }
+.assoc { list-style: none; margin: 0; padding: 4px 0; }
+.assoc li { padding: 9px 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+.assoc li:first-child { border-top: 0; }
+.assoc .meta { font: 400 11px var(--f-mono); color: var(--muted); display: block; margin-top: 2px; }
+.note { font-size: 12px; color: var(--muted); margin: 0; padding: 0 2px; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">ASBD project · IPIP Big-Five 50-item markers</div>
+    <h1>How predictable is each trait from the other four?</h1>
+    <p class="lede">Rate each statement from 1 (disagree) to 5 (agree). Each trait is scored from its own ten answers, and a CBA associative classifier, trained on __NTRAIN__ respondents, predicts it using only your answers to the other forty. The prediction comes with the rule that fired.</p>
+    <div class="toolbar" id="toolbar">
+      <span class="status" id="status"></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <form class="form" id="form" autocomplete="off"></form>
+    <aside class="results" aria-live="polite">
+      <section class="ledger">
+        <h2>Your profile</h2>
+        <p class="sub" id="sub">Scored level vs. what your other traits predict.</p>
+        <div id="traits"></div>
+      </section>
+      <section class="ledger">
+        <h2>Association rules you match</h2>
+        <p class="sub">Strongest cross-trait rules from the mined rule set (lift &gt; 1.1, ranked by Kulczynski) that your answers satisfy.</p>
+        <ul class="assoc" id="assoc"></ul>
+      </section>
+      <p class="note">A course demonstration, not a validated assessment. Levels are tertiles of the IPIP-FFM sample after cleaning; percentiles are against the same __NROWS__ respondents.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+const M = __MODEL__;
+const LEVEL = ["Low", "Moderate", "High"], LCLS = ["L", "M", "H"];
+const N_ITEMS = M.items.length;
+let answers = new Array(N_ITEMS).fill(null);
+
+function scored(i, a) { return M.items[i].reverse ? 6 - a : a; }
+function itemSet(ans) {                    // binary High/Low items, same rule as data.to_items
+  const s = new Set();
+  ans.forEach((a, i) => { if (a == null) return; const v = scored(i, a);
+    if (v <= 2) s.add(2 * i); if (v >= 4) s.add(2 * i + 1); });
+  return s;
+}
+function traitScore(k, ans) {
+  let sum = 0, n = 0;
+  for (let i = k * 10; i < k * 10 + 10; i++) if (ans[i] != null) { sum += scored(i, ans[i]); n++; }
+  return { n, mean: n === 10 ? sum / 10 : null };
+}
+function level(k, mean) {
+  const t = M.traits[k];
+  if (mean <= t.cut_low + 1e-9) return 0;
+  if (mean <= t.cut_high + 1e-9) return 1;
+  return 2;
+}
+function percentile(k, mean) {
+  const p = M.traits[k].percentiles; let r = 0;
+  for (let i = 0; i < p.length; i++) if (p[i] <= mean + 1e-9) r = i;
+  return r;
+}
+function predict(k, items) {               // CBA: first matching rule in precedence order, else default
+  const c = M.traits[k].cba;
+  for (const r of c.rules) if (r.items.every(j => items.has(j))) return { cls: r.cls, rule: r };
+  return { cls: c.default, rule: null };
+}
+window.profiler = { predict: (k, ans) => predict(k, itemSet(ans)).cls,
+                    level: (k, ans) => level(k, traitScore(k, ans).mean) };
+
+function describe(j) {                     // item index -> agrees/disagrees with wording
+  const qi = j >> 1, high = (j & 1) === 1, it = M.items[qi];
+  const agree = high !== it.reverse;
+  return `${agree ? "agree" : "disagree"} with <q>${it.text.replace(/\.$/, "")}</q>`;
+}
+function list(arr) { return arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " and " + arr.at(-1); }
+function ordinal(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+
+// ---- build form
+const form = document.getElementById("form");
+M.traits.forEach((t, k) => {
+  const fs = document.createElement("fieldset");
+  fs.innerHTML = `<legend><div class="fs-head"><span class="dot" style="background:var(--t-${t.code})"></span>
+    <h2>${t.name}</h2><span class="count" id="cnt-${k}"></span>
+    <div class="scale-key" aria-hidden="true"><span>1</span><span></span><span>3</span><span></span><span>5</span></div></div></legend>`;
+  for (let i = k * 10; i < k * 10 + 10; i++) {
+    const it = M.items[i], row = document.createElement("div");
+    row.className = "q";
+    row.innerHTML = `<div class="txt"><span class="code">${it.code}</span>${it.text}${it.reverse ? '<span class="rev" title="Negatively keyed: scored 6 − answer">R</span>' : ""}</div>
+      <div class="likert" role="radiogroup" aria-label="${it.text}">${[1,2,3,4,5].map(v =>
+        `<label><input type="radio" name="q${i}" id="q${i}v${v}" value="${v}" aria-label="${v}"><span>${v}</span></label>`).join("")}</div>`;
+    fs.appendChild(row);
+  }
+  form.appendChild(fs);
+});
+form.addEventListener("change", e => {
+  const m = e.target.name && e.target.name.match(/^q(\d+)$/);
+  if (m) { answers[+m[1]] = +e.target.value; markActive(null); save(); render(); }
+});
+
+// ---- toolbar
+const tb = document.getElementById("toolbar"), status = document.getElementById("status");
+const btns = M.samples.map((s, i) => { const b = document.createElement("button"); b.type = "button";
+  b.textContent = s.label; b.onclick = () => { setAnswers(s.answers); markActive(b); save(); }; return b; });
+const clear = document.createElement("button"); clear.type = "button"; clear.textContent = "Clear answers";
+clear.onclick = () => { setAnswers(new Array(N_ITEMS).fill(null)); markActive(null); save(); };
+[...btns, clear].forEach(b => tb.insertBefore(b, status));
+function markActive(b) { btns.forEach(x => x.classList.toggle("on", x === b)); }
+function setAnswers(a) {
+  answers = a.slice();
+  answers.forEach((v, i) => { form.querySelectorAll(`input[name=q${i}]`).forEach(r => r.checked = +r.value === v); });
+  render();
+}
+function save() { try { localStorage.setItem("ipip-answers", JSON.stringify(answers)); } catch (e) {} }
+
+// ---- render results
+function render() {
+  const items = itemSet(answers), done = answers.filter(a => a != null).length;
+  status.textContent = `${done}/${N_ITEMS} answered`;
+  const out = M.traits.map((t, k) => {
+    const sc = traitScore(k, answers);
+    document.getElementById(`cnt-${k}`).textContent = `${sc.n}/10`;
+    const lv = sc.mean == null ? null : level(k, sc.mean);
+    const pr = predict(k, items);
+    const pos = sc.mean == null ? null : (sc.mean - 1) / 4 * 100;
+    const cl = (t.cut_low - 1) / 4 * 100, ch = (t.cut_high - 1) / 4 * 100;
+    const scoredHTML = sc.mean == null
+      ? `<span class="chip none">${sc.n}/10 answered</span>`
+      : `<span class="chip ${LCLS[lv]}">${LEVEL[lv]}</span> ${sc.mean.toFixed(1)} / 5 · ${ordinal(percentile(k, sc.mean))} pct`;
+    const verdict = lv == null ? "" : pr.cls === lv ? '<span class="verdict ok">✓ match</span>' : '<span class="verdict no">✗ differs</span>';
+    const why = pr.rule
+      ? `Because you ${list(pr.rule.items.map(describe))}.<span class="meta">rule confidence ${pr.rule.conf.toFixed(2)} · support ${(pr.rule.sup * 100).toFixed(1)}% · ${t.cba.rules.length} rules kept from ${t.cba.n_cars.toLocaleString()} CARs</span>`
+      : `No rule matched your answers, so CBA falls back to its default class.<span class="meta">${t.cba.rules.length} rules kept from ${t.cba.n_cars.toLocaleString()} CARs</span>`;
+    return `<div class="trait">
+      <div class="trow"><span class="dot" style="background:var(--t-${t.code})"></span><span class="tname">${t.name}</span>${verdict}</div>
+      <div class="cols">
+        <div><div class="k">Scored</div><div class="v">${scoredHTML}</div></div>
+        <div><div class="k">Predicted (CBA)</div><div class="v"><span class="chip ${LCLS[pr.cls]}">${LEVEL[pr.cls]}</span> F1 ${t.cba.test_f1.toFixed(2)}</div></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i style="left:${cl}%"></i><i style="left:${ch}%"></i>${pos == null ? "" : `<b style="left:${pos}%;background:var(--t-${t.code})"></b>`}</div>
+      <div class="why">${why}</div></div>`;
+  });
+  document.getElementById("traits").innerHTML = out.join("");
+  const matched = M.assoc_rules.filter(r => r.A.every(j => items.has(j)) && r.B.every(j => items.has(j)));
+  const seen = new Set(), uniq = [];
+  for (const r of matched) { const key = [...r.A, ...r.B].sort().join(","); if (!seen.has(key)) { seen.add(key); uniq.push(r); } }
+  document.getElementById("assoc").innerHTML = uniq.length
+    ? uniq.slice(0, 6).map(r => `<li>People who ${list(r.A.map(describe))} also tend to ${list(r.B.map(describe))}.
+        <span class="meta">confidence ${r.conf.toFixed(2)} · lift ${r.lift.toFixed(2)} · Kulczynski ${r.kulc.toFixed(2)}</span></li>`).join("")
+    : `<li>None of the top ${M.assoc_rules.length} cross-trait rules match these answers yet.</li>`;
+}
+
+// ---- start: saved answers if any, else the first example respondent
+let start = null;
+try { const s = JSON.parse(localStorage.getItem("ipip-answers")); if (Array.isArray(s) && s.length === N_ITEMS && s.some(v => v != null)) start = s; } catch (e) {}
+if (start) setAnswers(start); else { setAnswers(M.samples[0].answers); markActive(btns[0]); }
+</script>

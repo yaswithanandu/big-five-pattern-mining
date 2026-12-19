@@ -1,0 +1,8 @@
+step,rules
+generated,39170
+positively correlated (lift > 1.1),17637
+productive (improvement > 0.01),11378
+within-trait,1836
+mixed (consequent trait also in antecedent),6438
+pure cross-trait,3104
+"pure cross-trait, balanced (IR < 0.3)",543
