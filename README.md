@@ -9,7 +9,7 @@ survey (≈1M responses, 50 Likert items). The project ran in two phases:
 | [Phase 1 — Mid-sem](phase1-midsem/) | Pure Python (from scratch) | 10 frequent-itemset miners, association rules, CBA vs DT/NB/kNN |
 | [Phase 2 — End-sem](phase2-endsem/) | PySpark (RDD + MLlib) | Distributed miners, GA/LCS classifiers, MLP, clustering, prediction explanation |
 
-**Team:** Yaswitha Nandu Yalamanchali · Deetya Ashish Mehta
+**Team:** Yaswitha Nandu Yalamanchali 
 
 **Report:** [`reports/ASBD_Report.pdf`](reports/) (Part I mid-sem, Part II end-sem)
 
