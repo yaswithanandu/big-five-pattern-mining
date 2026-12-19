@@ -1,0 +1,7 @@
+model,prediction,correct,why
+Decision Tree,High,True,"8 tests: AGR2 (scored 5) > 3.5 → AGR10 (scored 4) > 3.5 → AGR2 (scored 5) > 4.5 → EST10 (scored 1) <= 2.5 → …; leaf has 5173 training respondents, 74% High"
+Naive Bayes,High,True,"P(class | answers) = Low 0.00, Moderate 0.02, High 0.98; strongest evidence vs Moderate: AGR2 ""I am interested in people."" answered 5/5; EST10 ""I often feel blue."" answered 1/5; OPN5 ""I have excellent ideas."" answered 5/5"
+Genetic Algorithm (rules),High,True,"rule 3 fired: IF agrees: ""I am interested in people."" AND disagrees: ""I am not really interested in others."" AND agrees: ""I make people feel at ease."""
+Bucket-brigade classifier,High,True,stage 1 winner [matches everyone] (strength 375) said Extreme; stage 2 winner [low on EST3] (strength 611) said High
+Neural network (MLP),High,True,"softmax output: Low 0.03, Moderate 0.16, High 0.81"
+Random Forest,High,True,"share of tree votes: Low 0.10, Moderate 0.25, High 0.65; most important answers overall: AGR2 (0.24), AGR10 (0.20), AGR7 (0.15)"
