@@ -9,6 +9,8 @@ survey (≈1M responses, 50 Likert items). The project ran in two phases:
 | [Phase 1](phase1/) | Pure Python (from scratch) | 10 frequent-itemset miners, association rules, CBA vs DT/NB/kNN |
 | [Phase 2](phase2/) | PySpark (RDD + MLlib) | Distributed miners, GA/LCS classifiers, MLP, clustering, prediction explanation |
 
+**Team:** Yaswitha Nandu Yalamanchali · Deetya Ashish Mehta
+
 **Report:** [`reports/ASBD_Report.pdf`](reports/) (Part I mid-sem, Part II end-sem)
 
 **Try it:** the interactive profilers answer the 50 questions and show every model's prediction in the browser, with no install needed.
