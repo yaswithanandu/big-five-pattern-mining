@@ -6,14 +6,14 @@ survey (≈1M responses, 50 Likert items). The project ran in two phases:
 
 | Phase | Stack | Focus |
 |---|---|---|
-| [Phase 1 — Mid-sem](phase1-midsem/) | Pure Python (from scratch) | 10 frequent-itemset miners, association rules, CBA vs DT/NB/kNN |
-| [Phase 2 — End-sem](phase2-endsem/) | PySpark (RDD + MLlib) | Distributed miners, GA/LCS classifiers, MLP, clustering, prediction explanation |
+| [Phase 1](phase1/) | Pure Python (from scratch) | 10 frequent-itemset miners, association rules, CBA vs DT/NB/kNN |
+| [Phase 2](phase2/) | PySpark (RDD + MLlib) | Distributed miners, GA/LCS classifiers, MLP, clustering, prediction explanation |
 
 **Report:** [`reports/ASBD_Report.pdf`](reports/) (Part I mid-sem, Part II end-sem)
 
 **Try it:** the interactive profilers answer the 50 questions and show every model's prediction in the browser, with no install needed.
-- [`phase1-midsem/profiler.html`](phase1-midsem/profiler.html): CBA rule-based profiler
-- [`phase2-endsem/Big_Five_Spark_Profiler.html`](phase2-endsem/Big_Five_Spark_Profiler.html): DT, NB, MLP, RF, GA, LCS, k-means and GMM, all run in JavaScript
+- [`phase1/profiler.html`](phase1/profiler.html): CBA rule-based profiler
+- [`phase2/Big_Five_Spark_Profiler.html`](phase2/Big_Five_Spark_Profiler.html): DT, NB, MLP, RF, GA, LCS, k-means and GMM, all run in JavaScript
 
 ---
 
@@ -42,12 +42,12 @@ survey (≈1M responses, 50 Likert items). The project ran in two phases:
 
 ## Repository layout
 ```
-phase1-midsem/
+phase1/
   src/                  miners, rules, CBA, classifiers, benchmarks
   demo/                 profiler builder
   results/              CSVs + figures from the full run
   profiler.html
-phase2-endsem/
+phase2m/
   ASBD_endsem.ipynb             clean notebook
   ASBD_endsem_executed.ipynb    full-data run with outputs
   results_endsem/               CSVs + figures e01–e15
@@ -66,7 +66,7 @@ unzip IPIP-FFM-data-8Nov2018.zip      # → IPIP-FFM-data-8Nov2018/data-final.cs
 ## Running
 **Phase 1** (Python ≥ 3.10):
 ```bash
-cd phase1-midsem
+cd phase1
 pip install -r requirements.txt
 python3 src/run_all.py --data /path/to/data-final.csv --quick   # smoke test
 python3 src/run_all.py --data /path/to/data-final.csv           # full run (~2–3 h)
@@ -76,7 +76,7 @@ python3 src/run_all.py --data /path/to/data-final.csv           # full run (~2�
 ```bash
 pip install pyspark pandas numpy matplotlib scipy
 export ASBD_DATA=/path/to/data-final.csv
-jupyter notebook phase2-endsem/ASBD_endsem.ipynb
+jupyter notebook phase2/ASBD_endsem.ipynb
 ```
 On Colab, upload the notebook, run the `wget` cell above, and set `DATA_PATH`.
 
